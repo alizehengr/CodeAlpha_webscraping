@@ -22,12 +22,13 @@ Dataset
 
 books.csv: 1,000 books scraped across all 50 catalogue pages.
 
-Column	Description
-title	Full book title
-price_gbp	Price in British pounds
-rating	Star rating (One to Five)
-stock	Availability text
-link	URL to the book page
+| Column | Description |
+|--------|-------------|
+| `title` | Full book title |
+| `price_gbp` | Price in British pounds |
+| `rating` | Star rating (One to Five) |
+| `stock` | Availability text |
+| `link` | URL to the book page |
 
 Approach
 
