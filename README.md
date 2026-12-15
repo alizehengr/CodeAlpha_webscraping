@@ -1,58 +1,49 @@
 # CodeAlpha_webscraping
-Books to Scrape: Web Scraping Project
 
-A Python web scraper that collects data on every book listed on books.toscrape.com and saves it to a CSV file.
+ CodeAlpha_WebScraping
 
-Built as part of the CodeAlpha Data Analytics Internship (Task: Web Scraping).
+Task
 
-What it does
+Web scraping project for the CodeAlpha Data Analytics Internship (Task 1).
 
-• Sends HTTP requests to the catalogue pages and parses the HTML
-• Follows the "next" button through all pages (50 pages, 1,000 books)
-• Extracts the details of each book
-• Converts prices to numbers and links to full URLs
-• Loads the data into a pandas DataFrame
-• Runs basic data checks (null values, duplicate titles, rating counts, price statistics)
-• Exports the result to books.csv
+Objective
 
-Data collected
+Extract structured book data from books.toscrape.com using Python libraries (Requests and BeautifulSoup) and produce a clean dataset for downstream analysis.
+
+Tools Used
+
+• Python (Google Colab)
+• requests: HTTP requests
+• BeautifulSoup (bs4): HTML parsing
+• pandas: data structuring and CSV export
+• re and time: price text cleaning and request delays
+
+Dataset
+
+books.csv: 1,000 books scraped across all 50 catalogue pages.
 
 Column	Description
-title	Full title of the book
-price_gbp	Price in British pounds, as a number
+title	Full book title
+price_gbp	Price in British pounds
 rating	Star rating (One to Five)
-stock	Availability (e.g. "In stock")
-link	Full URL of the book's detail page
+stock	Availability text
+link	URL to the book page
 
-Tools and libraries
+Approach
 
-• Python 3
-• requests: fetching web pages
-• BeautifulSoup (bs4): parsing HTML
-• pandas: organizing, checking and exporting data
-• re and time: converting price text and pausing between requests
+1. Looped through all catalogue pages using the "next" button.
+2. Parsed each <article class="product_pod"> element.
+3. Cleaned the price text and extracted the star rating from CSS classes.
+4. Added a 1-second delay between requests.
+5. Saved the data to CSV and ran null and duplicate checks.
 
-How to run
+How to Run
 
-1. Install the dependencies:
-pip install requests beautifulsoup4 pandas
-2. Open the notebook in Google Colab or Jupyter.
-3. Run all cells in order.
-4. The scraped data is saved as books.csv.
-
-How it works
-
-1. Request: requests.get() downloads each catalogue page.
-2. Parse: BeautifulSoup finds every <article class="product_pod">, which holds one book.
-3. Extract: title, price, rating, stock status and link are pulled from each book.
-4. Convert: the price text (e.g. £51.77) is turned into a float (51.77), and relative links are turned into full URLs.
-5. Paginate: the scraper follows the "next" link until there are no more pages, waiting 1 second between requests to be polite to the server.
-6. Check and save: the data is loaded into a DataFrame, checked for nulls and duplicates, summarized (rating counts and price stats), and exported to CSV.
-
-Output
-
-• books.csv: one row per book, 1,000 rows and 5 columns
+Open the notebook in Google Colab and run all cells in order. The scraper needs internet access, which Colab provides by default. The output is saved as books.csv.
 
 Author
 
-Alizeh Asif
+Alizeh Asif, CodeAlpha Data Analytics Intern
+
+• Instagram: @al1xeh
+• LinkedIn: Alizeh asif
